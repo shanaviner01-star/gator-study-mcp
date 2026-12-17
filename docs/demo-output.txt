@@ -1,0 +1,93 @@
+Connected. 7 tools: list_courses, get_assignments, whats_next, explain_priority, plan_study_time, what_if_hours, grade_at_stake
+
+>>> whats_next({'limit': 3})
+{
+  "source": "demo",
+  "top": [
+    {
+      "name": "SQL Homework 6: Joins & Subqueries",
+      "course": "ISM 4212",
+      "due": "Thu Dec 17, 11:59 PM",
+      "score": 66,
+      "tier": "Today",
+      "risk": "high",
+      "worth_pct_of_grade": 2.0,
+      "est_hours": 2.5,
+      "why": "due in 7h; ~2.5h of work; tight on time, start now"
+    },
+    {
+      "name": "Exam 2: Normalization & Indexing",
+      "course": "ISM 4212",
+      "due": "Mon Dec 21, 06:00 PM",
+      "score": 60,
+      "tier": "This week",
+      "risk": "low",
+      "worth_pct_of_grade": 16.67,
+      "est_hours": 6.0,
+      "why": "due in 4.1 days; worth 16.7% of your ISM 4212 grade; ~6h of work"
+    },
+    {
+      "name": "Case Study: Warby Parker Go-to-Market",
+      "course": "ENT 3003",
+      "due": "Sat Dec 19, 11:59 PM",
+      "score": 60,
+      "tier": "This week",
+      "risk": "medium",
+      "worth_pct_of_grade": 10.0,
+      "est_hours": 4.5,
+      "why": "due in 2.3 days; worth 10.0% of your ENT 3003 grade; ~4.5h of work"
+    }
+  ]
+}
+
+>>> explain_priority({'assignment': 'exam 2 normalization'})
+{
+  "source": "demo",
+  "assignment": "Exam 2: Normalization & Indexing",
+  "course": "ISM 4212",
+  "score": 60.1,
+  "rank": "2 of 13",
+  "tier": "This week",
+  "risk": "low",
+  "breakdown": {
+    "urgency": {
+      "value": 0.391,
+      "weight": 0.5,
+      "points": 19.6,
+      "meaning": "97.5 hours left; urgency halves every 72 hours"
+    },
+    "grade_impact": {
+      "value": 1.0,
+      "weight": 0.35,
+      "points": 35.0,
+      "meaning": "worth 16.67% of the ISM 4212 grade (15%+ = max)"
+    },
+    "workload_pressure": {
+      "value": 0.369,
+      "weight": 0.15,
+      "points": 5.5,
+      "meaning": "~6h of work vs. about 4 focused hours per day left"
+    }
+  }
+}
+
+>>> what_if_hours({'weekday_hours': 5, 'weekend_hours': 6})
+{
+  "source": "demo",
+  "current": {
+    "weekday_hours": 4,
+    "weekend_hours": 5,
+    "unscheduled_hours": 0.5,
+    "at_risk": [
+      "Case Study: Warby Parker Go-to-Market"
+    ]
+  },
+  "proposed": {
+    "weekday_hours": 5.0,
+    "weekend_hours": 6.0,
+    "unscheduled_hours": 0,
+    "at_risk": []
+  },
+  "verdict": "0.5h more work fits before deadlines."
+}
+
