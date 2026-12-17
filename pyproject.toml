@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gator-study-mcp"
+version = "1.0.0"
+description = "MCP server that lets AI assistants plan a UF student's Canvas workload."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Shana Viner" }]
+dependencies = [
+    "mcp>=1.2",
+    "gator-deadline-copilot @ git+https://github.com/shanaviner01-star/gator-deadline-copilot.git",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "anyio>=4"]
+
+[project.scripts]
+gator-study-mcp = "gator_mcp.server:main"
+
+[tool.setuptools]
+packages = ["gator_mcp"]
